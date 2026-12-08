@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "sha": "8007de6b9f8be3fe271fd1aa96751878f78beb54",
+    "short": "8007de6",
+    "platform": "windows",
+    "repo": "SkipperJFK/labview-ci-cd-test",
+    "pages_url": "https://SkipperJFK.github.io/labview-ci-cd-test",
+    "pages_base": "../..",
+    "commit": {
+      "message": "test file",
+      "author": "Jannik F. Kokkvoll",
+      "date": "2026-12-08T10:44:30+01:00"
+    },
+    "generated_utc": "2026-12-08 10:06 UTC",
+    "analysis_date": "Tuesday, December 8, 2026 10:06:36 AM",
+    "duration": "00:01:12.49"
+  },
+  "summary": {
+    "vis_analyzed": 19,
+    "tests_run": 1976,
+    "passed": 1839,
+    "failed": 137,
+    "skipped": 0,
+    "findings": 16,
+    "vis_with_findings": 1
+  },
+  "errors": {
+    "vi_not_loadable": 0,
+    "test_not_loadable": 0,
+    "test_not_runnable": 0,
+    "test_error_out": 0
+  },
+  "rule_counts": [
+    {
+      "test": "Error Cluster Wired",
+      "severity": "correctness",
+      "count": 3,
+      "vi_count": 1
+    },
+    {
+      "test": "Backwards Wires",
+      "severity": "style",
+      "count": 2,
+      "vi_count": 1
+    },
+    {
+      "test": "Panel Size and Position",
+      "severity": "style",
+      "count": 2,
+      "vi_count": 1
+    },
+    {
+      "test": "Auto Error Handling Enabled",
+      "severity": "correctness",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Comment Usage",
+      "severity": "documentation",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Default Icon",
+      "severity": "style",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Diagram Size",
+      "severity": "style",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Enabled Debugging",
+      "severity": "performance",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Separate Compiled Code Setting",
+      "severity": "style",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "VI Documentation",
+      "severity": "documentation",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Wait in While Loop",
+      "severity": "correctness",
+      "count": 1,
+      "vi_count": 1
+    },
+    {
+      "test": "Wire Bends",
+      "severity": "style",
+      "count": 1,
+      "vi_count": 1
+    }
+  ]
+}
