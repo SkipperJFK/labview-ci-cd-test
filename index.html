@@ -241,7 +241,7 @@
     // the install/Configure iframe and its in-flight work. When a refresh comes due
     // with a dialog open, keep re-checking and reload only once it is closed.
     (function () {
-      var REFRESH_MS = 900 * 1000;
+      var REFRESH_MS = 60 * 1000;
       if (!(REFRESH_MS > 0)) return;
       function tick() {
         if (lvciModalOpen()) { setTimeout(tick, 5000); return; }
@@ -281,7 +281,7 @@
   <script>
   (function(){
     var RT = {"masscompile": {"label": "Mass Compile", "platforms": {"windows": {"wf": "masscompile-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}, "linux": {"wf": "masscompile-linux-container.yml", "inputs": {"commit_sha": "{sha}"}}}}, "vi-analyzer": {"label": "VI Analyzer", "platforms": {"windows": {"wf": "run-vi-analyzer-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}, "linux": {"wf": "run-vi-analyzer-linux-container.yml", "inputs": {"commit_sha": "{sha}"}}}}, "vidiff": {"label": "VIDiff", "platforms": {"windows": {"wf": "vidiff-windows-container.yml", "inputs": {"head_sha": "{sha}", "base_sha": "{parent}"}}, "linux": {"wf": "vidiff-linux-container.yml", "inputs": {"head_sha": "{sha}", "base_sha": "{parent}"}}}}, "snapshots": {"label": "VI Snapshots", "platforms": {"all": {"wf": "vi-snapshots.yml", "inputs": {"mode": "backfill"}}}}, "unit-tests": {"label": "Unit Tests", "platforms": {"windows": {"wf": "unit-tests-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}}}, "builds": {"label": "Builds", "platforms": {"windows": {"wf": "build-binaries-windows-container.yml", "inputs": {"commit_sha": "{sha}"}}, "linux": {"wf": "build-binaries-linux-container.yml", "inputs": {"commit_sha": "{sha}"}}}}};
-    var RT_TIMING = {"masscompile": {"windows": {"total": null, "work": null}, "linux": {"total": null, "work": null}}, "vi-analyzer": {"windows": {"total": null, "work": null}, "linux": {"total": null, "work": null}}, "vidiff": {"windows": {"total": null, "work": null}, "linux": {"total": null, "work": null}}, "unit-tests": {"windows": {"total": null, "work": null}}, "builds": {"windows": {"total": null, "work": null}, "linux": {"total": null, "work": null}}};
+    var RT_TIMING = {"masscompile": {"windows": {"total": null, "work": 13}, "linux": {"total": 101.0, "work": 13}}, "vi-analyzer": {"windows": {"total": null, "work": null}, "linux": {"total": 137.0, "work": null}}, "vidiff": {"windows": {"total": null, "work": null}, "linux": {"total": null, "work": null}}, "unit-tests": {"windows": {"total": null, "work": null}}, "builds": {"windows": {"total": null, "work": null}, "linux": {"total": 201.0, "work": null}}};
     var REPO = "SkipperJFK/labview-ci-cd-test";
     var BRANCH = "main";
     var TOK_KEY = "lvci_dispatch_token";
@@ -1228,7 +1228,7 @@
     // backfill) + the same token and optimistic-queued bridge as every other
     // dispatch on the dashboard.
     var HIST = [{"sha": "8007de6b9f8be3fe271fd1aa96751878f78beb54", "short": "8007de6", "msg": "test file", "dep_only": false, "snapshots2": {"windows": {"have": 0, "total": 1}, "linux": {"have": 0, "total": 1}}}];                        // [{sha, short, msg}] newest-first (project revisions)
-    var RAN = {};                     // {cap:1} caps with a result/active run somewhere in history
+    var RAN = {"builds": 1, "masscompile": 1, "snapshots": 1, "unit-tests": 1, "vi-analyzer": 1};                     // {cap:1} caps with a result/active run somewhere in history
     var CAP_META = {                            // label + sub for each known capability
       'snapshots':   ['VI Snapshots', 'Renders every changed VI (classic HTML snapshots)'],
       'snapshots2':  ['VI Browser 2.0 Snapshots', 'Renders position-aware snapshots for the VI Browser 2.0 view'],
@@ -2014,12 +2014,12 @@
   </script>
   <main class="lvci-main">
   <h1>CI Dashboard — labview-ci-cd-test</h1>
-  <div class="sub">Last updated: 2026-12-08 09:48 UTC &nbsp;|&nbsp; Auto-refreshes every 15 min</div>
+  <div class="sub">Last updated: 2026-12-08 10:04 UTC &nbsp;|&nbsp; Live — refreshing every 60 s while CI runs</div>
   <div class="nav">
     <a href="https://github.com/SkipperJFK/labview-ci-cd-test">GitHub</a>
     <a href="https://github.com/SkipperJFK/labview-ci-cd-test/actions">Actions</a>
   </div>
-  <div id="lvci-backfill" class="lvci-backfill" role="region" aria-label="Run CI for existing history" style="display:none"><div class="lvci-bf-main"><div class="lvci-bf-icon" aria-hidden="true">&#9889;</div><div class="lvci-bf-text"><strong>Populate the dashboard with your history</strong><span>This dashboard has no results yet. Populate it with CI for all <b id="lvci-bf-count"></b> revisions &mdash; processed <b>oldest&nbsp;&rarr;&nbsp;newest</b> so snapshots and diffs build on one another with no duplicated work. The button opens a <a href="#" id="lvci-bf-custom" style="color:var(--link)">chooser</a> where you pick what to run &mdash; nothing starts until you confirm.</span><span class="lvci-bf-note">This repository is currently set to run up to <b>5</b> CI jobs at a time. Anything past that &mdash; or past your GitHub account&rsquo;s own concurrency limit &mdash; just waits its turn and runs in order, so it&rsquo;s safe to queue the whole history at once.</span><details class="lvci-bf-info"><summary>&#9432; How concurrency works</summary><div class="lvci-bf-infobody">GitHub caps how many CI jobs run at the same time <b>per account</b> &mdash; shared across every repository you own (for example 20 jobs on Free, 40 on Pro), not per repo. This repository adds its own limit, <b>Max concurrent runners = 5</b>, so a large history backfill paces itself instead of monopolising your account&rsquo;s runners; routine pushes and tooling updates draw from the same pool. Runs beyond the limit are queued and start automatically as earlier ones finish &mdash; nothing is lost.<a href="#" class="lvci-bf-cfg" onclick="lvciOpen(&#39;configure.html?repo=SkipperJFK/labview-ci-cd-test&#39;,&#39;Configure Pipeline&#39;);return false;">Change this for labview-ci-cd-test &rarr;</a></div></details></div><div class="lvci-bf-actions"><button type="button" id="lvci-bf-run" class="cidash-btn cidash-go">&#9654; Populate history&hellip;</button><button type="button" id="lvci-bf-dismiss" class="cidash-btn cidash-ghost">Dismiss</button></div></div><div id="lvci-bf-tok" class="lvci-bf-tok" style="display:none">Paste a token with <strong>Actions: Read and write</strong> on this repository &mdash; the same token you set the dashboard up with works here too, or <a id="lvci-bf-tok-link" target="_blank" rel="noopener" style="color:var(--link)">create one &#8599;</a>.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:7px"><input id="lvci-bf-tok-input" type="password" autocomplete="off" placeholder="github_pat_&hellip; or ghp_&hellip;" style="flex:1 1 240px;min-width:180px;padding:7px 10px;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:6px;font-family:ui-monospace,Menlo,monospace;font-size:.8em"><button type="button" id="lvci-bf-tok-save" class="cidash-btn cidash-go">Save &amp; run</button></div></div><div id="lvci-bf-status" class="lvci-bf-status" role="status" aria-live="polite"></div></div>
+
   <div class="controls">
     <div class="cidash-search">
       <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M10.68 11.74a6 6 0 1 1 1.06-1.06l3.04 3.04a.75.75 0 1 1-1.06 1.06ZM12 7a5 5 0 1 0-10 0 5 5 0 0 0 10 0Z"/></svg>
@@ -2083,18 +2083,18 @@
         <div class="cidash-rev-wrap">
           <span class="cidash-avatar" style="background:hsl(188,42%,45%)" title="Jannik F. Kokkvoll" aria-hidden="true">J</span>
           <div class="cidash-rev-body">
-            <div class="cidash-rev-line1"><a href="https://SkipperJFK.github.io/labview-ci-cd-test/vi-snapshots/index.html?sha=8007de6b9f8be3fe271fd1aa96751878f78beb54" class="cidash-rev-msg" title="test file">test file</a></div>
+            <div class="cidash-rev-line1"><a href="https://SkipperJFK.github.io/labview-ci-cd-test/vi-snapshots/index.html?sha=8007de6b9f8be3fe271fd1aa96751878f78beb54" class="cidash-rev-msg" title="test file">test file</a><a href="https://SkipperJFK.github.io/labview-ci-cd-test/vi-snapshots/index.html?sha=8007de6b9f8be3fe271fd1aa96751878f78beb54" class="snap-glyph" title="Snapshots exist for this revision" aria-label="Snapshots exist for this revision"><svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true" style="vertical-align:text-bottom;flex:0 0 auto"><path d="M1.75 2.5a.25.25 0 0 0-.25.25v10.5c0 .138.112.25.25.25h.94l8.5-8.5a.25.25 0 0 1 .354 0l1.756 1.757V2.75a.25.25 0 0 0-.25-.25H1.75ZM14.5 9.232 11.06 5.79 3.852 13h9.898a.25.25 0 0 0 .25-.25V9.232ZM1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0 1 14.25 15H1.75A1.75 1.75 0 0 1 0 13.25V2.75C0 1.784.784 1 1.75 1ZM5.5 6a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Z"/></svg></a></div>
             <div class="cidash-rev-meta"><a href="https://SkipperJFK.github.io/labview-ci-cd-test/vi-snapshots/index.html?sha=8007de6b9f8be3fe271fd1aa96751878f78beb54" class="cidash-rev-sha" title="Browse this revision's VIs in the VI Browser">8007de6</a><span class="cidash-rev-dot">&middot;</span>Jannik F. Kokkvoll<span class="cidash-rev-dot">&middot;</span>2026-12-08</div>
           </div>
         </div>
       </td>
-      <td style="text-align:center"><a href="#" class="cidash-run" data-cap="masscompile" data-sha="8007de6b9f8be3fe271fd1aa96751878f78beb54" data-parent="" data-short="8007de6" title="Run Mass Compile for commit 8007de6">&#9655;</a></td>
-      <td style="text-align:center"><a href="#" class="cidash-run" data-cap="vi-analyzer" data-sha="8007de6b9f8be3fe271fd1aa96751878f78beb54" data-parent="" data-short="8007de6" title="Run VI Analyzer for commit 8007de6">&#9655;</a></td>
+      <td style="text-align:center" class="cidash-active-cell" data-cap="masscompile" data-sha="8007de6b9f8be3fe271fd1aa96751878f78beb54" data-parent="" data-short="8007de6" data-active="true"><span class="run-badge" title="Running — click to view progress"><a href="https://github.com/SkipperJFK/labview-ci-cd-test/actions/runs/48033422796" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:5px"><span class="run-spin"></span>compile</a></span></td>
+      <td style="text-align:center" class="cidash-active-cell" data-cap="vi-analyzer" data-sha="8007de6b9f8be3fe271fd1aa96751878f78beb54" data-parent="" data-short="8007de6" data-active="true"><span class="run-badge" title="Running — click to view progress"><a href="https://github.com/SkipperJFK/labview-ci-cd-test/actions/runs/48033428211" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:5px"><span class="run-spin"></span>analyze</a></span></td>
       <td style="text-align:center"><a href="#" class="cidash-run" data-cap="vidiff" data-sha="8007de6b9f8be3fe271fd1aa96751878f78beb54" data-parent="" data-short="8007de6" title="Run VIDiff for commit 8007de6">&#9655;</a></td>
-      <td style="text-align:center"><a href="#" class="cidash-run" data-cap="snapshots" data-sha="8007de6b9f8be3fe271fd1aa96751878f78beb54" data-parent="" data-short="8007de6" title="Run VI Snapshots for commit 8007de6">&#9655;</a></td>
-      <td style="text-align:center"><a href="#" class="cidash-run" data-cap="unit-tests" data-sha="8007de6b9f8be3fe271fd1aa96751878f78beb54" data-parent="" data-short="8007de6" title="Run Unit Tests for commit 8007de6">&#9655;</a></td>
+      <td style="text-align:center" class="cidash-cap-cell" data-cap="snapshots" data-sha="8007de6b9f8be3fe271fd1aa96751878f78beb54" data-parent="" data-short="8007de6" data-ts="" data-done="true"><span class="cidash-chip cc-info" title="Snapshots rendered for all 1 VIs in this revision"><a href="https://SkipperJFK.github.io/labview-ci-cd-test/vi-snapshots/index.html?sha=8007de6b9f8be3fe271fd1aa96751878f78beb54" style="color:inherit">1</a></span></td>
+      <td style="text-align:center" class="cidash-active-cell" data-cap="unit-tests" data-sha="8007de6b9f8be3fe271fd1aa96751878f78beb54" data-parent="" data-short="8007de6" data-active="true"><span class="run-badge" title="Running — click to view progress"><a href="https://github.com/SkipperJFK/labview-ci-cd-test/actions/runs/48033433855" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:5px"><span class="run-spin"></span>tests</a></span></td>
       <td style="text-align:center;color:var(--fg-muted);font-size:.75em">—</td>
-      <td style="text-align:center"><a href="#" class="cidash-run" data-cap="builds" data-sha="8007de6b9f8be3fe271fd1aa96751878f78beb54" data-parent="" data-short="8007de6" title="Run Builds for commit 8007de6">&#9655;</a></td>
+      <td style="text-align:center" class="cidash-active-cell" data-cap="builds" data-sha="8007de6b9f8be3fe271fd1aa96751878f78beb54" data-parent="" data-short="8007de6" data-active="true"><span class="run-badge" title="Running — click to view progress"><a href="https://github.com/SkipperJFK/labview-ci-cd-test/actions/runs/48033440015" style="color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:5px"><span class="run-spin"></span>build</a></span></td>
     </tr></tbody>
   </table>
   </div>
