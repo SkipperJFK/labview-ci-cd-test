@@ -1,0 +1,18 @@
+[
+  {
+    "sha": "7d15b12cf6b0d538222f9e3a556decb251934b2e",
+    "short": "7d15b12",
+    "message": "Add LabVIEW CI pipeline",
+    "author": "SkipperJFK",
+    "date": "2026-12-08T10:47:43+01:00",
+    "vi_count": 1
+  },
+  {
+    "sha": "8007de6b9f8be3fe271fd1aa96751878f78beb54",
+    "short": "8007de6",
+    "message": "test file",
+    "author": "Jannik F. Kokkvoll",
+    "date": "2026-12-08T10:44:30+01:00",
+    "vi_count": 1
+  }
+]
