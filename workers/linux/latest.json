@@ -2,6 +2,6 @@
   "version": "linux-4ce478ba9bb6",
   "platform": "linux",
   "manifest_url": "https://skipperjfk.github.io/labview-ci-cd-test/workers/linux/linux-4ce478ba9bb6/manifest.html",
-  "build_date": "2026-12-08T09:47:52Z",
-  "git_sha": "fc26a95e54ccd71884d50684eb25ae119ba1c874"
+  "build_date": "2026-12-08T09:48:15Z",
+  "git_sha": "7d15b12cf6b0d538222f9e3a556decb251934b2e"
 }
