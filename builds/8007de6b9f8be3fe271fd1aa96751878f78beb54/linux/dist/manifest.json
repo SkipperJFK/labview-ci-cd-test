@@ -1,0 +1,10 @@
+{
+  "repo": "SkipperJFK/labview-ci-cd-test",
+  "sha": "8007de6b9f8be3fe271fd1aa96751878f78beb54",
+  "ref": "refs/heads/main",
+  "platform": "linux",
+  "arch": "x86_64",
+  "labview_version": "2026",
+  "built_at": "2026-12-08T09:53:16Z",
+  "specs": []
+}
