@@ -2,6 +2,6 @@
   "version": "win-982773c5fc86",
   "platform": "windows",
   "manifest_url": "https://skipperjfk.github.io/labview-ci-cd-test/workers/windows/win-982773c5fc86/manifest.html",
-  "build_date": "2026-12-08T09:48:05Z",
-  "git_sha": "fc26a95e54ccd71884d50684eb25ae119ba1c874"
+  "build_date": "2026-12-08T09:48:26Z",
+  "git_sha": "7d15b12cf6b0d538222f9e3a556decb251934b2e"
 }
